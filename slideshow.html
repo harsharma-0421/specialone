@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Ishu 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:#050014;
+  color:#fff;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  position:relative;
+  overflow-y:auto;
+}
+
+/* 🌸 BACKGROUND IMAGE – CENTER, NO CUT */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.45)),
+    url("./image/ishu4.jpeg") no-repeat center center;
+  background-size:contain;
+  background-color:#050014;
+}
+
+/* container */
+.box{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:420px;
+  background:rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-radius:26px;
+  padding:22px;
+  text-align:center;
+  box-shadow:0 30px 70px rgba(0,0,0,.5);
+  animation:fadeUp 1.2s ease;
+  margin:30px 0;
+}
+
+/* title */
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;
+  color:#ffd6e8;
+}
+
+/* 📸 SLIDESHOW */
+.slider{
+  margin:14px 0;
+  width:100%;
+  height:220px;
+  border-radius:20px;
+  overflow:hidden;
+  position:relative;
+}
+
+/* SLIDES */
+.slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity 1.2s ease;
+}
+
+.slide.active{
+  opacity:1;
+}
+
+/* blurred fill */
+.slide::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:var(--img);
+  background-size:cover;
+  background-position:center;
+  filter:blur(20px) brightness(0.7);
+  transform:scale(1.1);
+}
+
+/* clear photo */
+.slide::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:var(--img);
+  background-size:contain;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+
+/* heart */
+.heart{
+  font-size:2.6rem;
+  margin:10px 0;
+  animation:beat 1.1s infinite;
+  color:#ff4d6d;
+}
+
+/* secret message */
+.secret{
+  margin-top:12px;
+  line-height:1.9;
+  font-size:1.05rem;
+  color:#ffe9f2;
+}
+
+/* animations */
+@keyframes beat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.25)}
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(26px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+footer{
+  margin-top:16px;
+  font-size:.85rem;
+  opacity:.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>Ishu 💕</h1>
+
+  <!-- 📸 SLIDESHOW -->
+  <div class="slider">
+    <div class="slide active" style="--img:url('./image/ishu4.jpeg')"></div>
+    <div class="slide" style="--img:url('./image/ishu1.jpeg')"></div>
+    <div class="slide" style="--img:url('./image/ishu2.jpeg')"></div>
+  </div>
+
+  <div class="heart">❤️</div>
+
+  <div class="secret">
+    <p>
+      <strong>Secret Message (sirf Ishu ke liye 💕)</strong><br><br>
+      “Ishu, agar tum yeh page dekh rahi ho,<br>
+      toh samajh lo main sach me koshish kar raha hoon.<br>
+      Tum meri aadat nahi, meri zarurat ho.” 😌❤️<br><br>
+      Tum meri aankhon ke liye hi nahi,
+      mere dil ke liye bhi sabse khoobsurat ho 💖<br>
+      I Love you darling ❤️😘
+    </p>
+  </div>
+
+  <footer>Some feelings are forever 🌙</footer>
+</div>
+
+<script>
+/* 🔄 slideshow only */
+let index=0;
+const slides=document.querySelectorAll(".slide");
+
+setInterval(()=>{
+  slides[index].classList.remove("active");
+  index=(index+1)%slides.length;
+  slides[index].classList.add("active");
+},3000);
+</script>
+
+</body>
+</html>
